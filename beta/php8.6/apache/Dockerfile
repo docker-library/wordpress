@@ -125,8 +125,8 @@ RUN set -eux; \
 	find /etc/apache2 -type f -name '*.conf' -exec sed -ri 's/([[:space:]]*LogFormat[[:space:]]+"[^"]*)%h([^"]*")/\1%a\2/g' '{}' +
 
 RUN set -eux; \
-	version='7.2-RC5'; \
-	sha1='fa411f40d8dd6221069b2822e0965787b3d584f9'; \
+	version='7.2-RC6'; \
+	sha1='f72ccdda1ff53e748e94a85b9f6a88f33ca2eaa4'; \
 	\
 	curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; \
 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; \
