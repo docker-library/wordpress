@@ -64,7 +64,7 @@ for version in "${versions[@]}"; do
 				),
 				variants: (
 					if env.version == "cli" then
-						[ "alpine" ]
+						[ "alpine", "trixie" ]
 					else
 						[ "apache", "fpm", "fpm-alpine" ]
 					end

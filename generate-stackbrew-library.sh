@@ -138,6 +138,10 @@ for version; do
 					fullAliases+=( "${versionAliases[@]}" )
 				fi
 				fullAliases+=( "${phpVersionAliases[@]}" )
+				# Alpine stays the default, so other variants get a suffix ("cli-php8.3-trixie")
+				if [ "$variant" != 'alpine' ]; then
+					fullAliases=( "${fullAliases[@]/%/-$variant}" )
+				fi
 			fi
 
 			if [ "$version" != 'latest' ]; then
