@@ -104,8 +104,8 @@ RUN set -eux; \
 	} > "$PHP_INI_DIR/conf.d/error-logging.ini"
 
 RUN set -eux; \
-	version='7.1.5'; \
-	sha1='f79cd80a8f8152edd88ef9be859ae765f2ec6c36'; \
+	version='7.2'; \
+	sha1='c637150bf7f49be7027514ba96cc3ff5389caf40'; \
 	\
 	curl -o wordpress.tar.gz -fL "https://wordpress.org/wordpress-$version.tar.gz"; \
 	echo "$sha1 *wordpress.tar.gz" | sha1sum -c -; \
