@@ -26,7 +26,8 @@
     ],
     "sha512": "1483f4d6e463633adf961044b8dee3d231e74a5b44351cc37705ae42d48314262bd8f026218347211fab8b515d270f678d9665b97359de90c050403c70b6b66d",
     "variants": [
-      "alpine"
+      "alpine",
+      "trixie"
     ],
     "version": "3.0.1"
   },

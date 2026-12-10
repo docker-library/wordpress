@@ -10,7 +10,11 @@
 	def has_imagick:
 		has_pecl
 -}}
+{{ if env.version == "cli" and (is_alpine | not) then ( -}}
+FROM php:{{ env.phpVersion }}-cli-{{ env.variant }}
+{{ ) else ( -}}
 FROM php:{{ env.phpVersion }}-{{ env.variant }}
+{{ ) end -}}
 
 {{ if env.version != "cli" then ( -}}
 # persistent dependencies
@@ -42,11 +46,21 @@ RUN set -eux; \
 {{ ) end -}}
 {{ ) else ( -}}
 # install wp-cli dependencies
+{{ if is_alpine then ( -}}
 RUN apk add --no-cache \
 # bash is needed for 'wp shell': https://github.com/wp-cli/shell-command/blob/b8dafcc2a2eba5732fdee70be077675a302848e9/src/WP_CLI/REPL.php#L104
 		bash \
 		less \
 		mysql-client
+{{ ) else ( -}}
+RUN set -eux; \
+	apt-get update; \
+	apt-get install -y --no-install-recommends \
+		default-mysql-client \
+		less \
+	; \
+	rm -rf /var/lib/apt/lists/*
+{{ ) end -}}
 
 RUN set -ex; \
 	mkdir -p /var/www/html; \
@@ -262,9 +276,18 @@ ENV WORDPRESS_CLI_SHA512 {{ .sha512 }}
 
 RUN set -ex; \
 	\
+{{ if is_alpine then ( -}}
 	apk add --no-cache --virtual .fetch-deps \
 		gnupg \
 	; \
+{{ ) else ( -}}
+	savedAptMark="$(apt-mark showmanual)"; \
+	apt-get update; \
+	apt-get install -y --no-install-recommends \
+		gnupg \
+	; \
+	rm -rf /var/lib/apt/lists/*; \
+{{ ) end -}}
 	\
 	curl -o /usr/local/bin/wp.gpg -fL "https://github.com/wp-cli/wp-cli/releases/download/v${WORDPRESS_CLI_VERSION}/wp-cli-${WORDPRESS_CLI_VERSION}.phar.gpg"; \
 	\
@@ -277,7 +300,13 @@ RUN set -ex; \
 	echo "$WORDPRESS_CLI_SHA512 */usr/local/bin/wp" | sha512sum -c -; \
 	chmod +x /usr/local/bin/wp; \
 	\
+{{ if is_alpine then ( -}}
 	apk del --no-network .fetch-deps; \
+{{ ) else ( -}}
+	apt-mark auto '.*' > /dev/null; \
+	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; \
+	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \
+{{ ) end -}}
 	\
 	wp --allow-root --version
 {{ ) end -}}
