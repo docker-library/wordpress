@@ -1,50 +1,573 @@
 {
-  "beta": {
-    "phpVersions": [
-      "8.2",
-      "8.3",
-      "8.4",
-      "8.5",
-      "8.6"
-    ],
+  "latest": {
+    "version": "7.2",
     "sha1": "c637150bf7f49be7027514ba96cc3ff5389caf40",
-    "upstream": "7.2",
-    "variants": [
-      "apache",
-      "fpm",
-      "fpm-alpine"
-    ],
-    "version": "7.2.0"
+    "phpDefault": "8.6",
+    "php": {
+      "8.6": {
+        "variants": {
+          "apache": {
+            "from": "php:8.6-apache-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm": {
+            "from": "php:8.6-fpm-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm-alpine": {
+            "from": "php:8.6-fpm-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.5": {
+        "variants": {
+          "apache": {
+            "from": "php:8.5-apache-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm": {
+            "from": "php:8.5-fpm-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm-alpine": {
+            "from": "php:8.5-fpm-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.4": {
+        "variants": {
+          "apache": {
+            "from": "php:8.4-apache-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm": {
+            "from": "php:8.4-fpm-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm-alpine": {
+            "from": "php:8.4-fpm-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.3": {
+        "variants": {
+          "apache": {
+            "from": "php:8.3-apache-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm": {
+            "from": "php:8.3-fpm-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm-alpine": {
+            "from": "php:8.3-fpm-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.2": {
+        "variants": {
+          "apache": {
+            "from": "php:8.2-apache-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm": {
+            "from": "php:8.2-fpm-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm-alpine": {
+            "from": "php:8.2-fpm-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "beta": {
+    "version": "7.2",
+    "sha1": "c637150bf7f49be7027514ba96cc3ff5389caf40",
+    "phpDefault": "8.6",
+    "php": {
+      "8.6": {
+        "variants": {
+          "apache": {
+            "from": "php:8.6-apache-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm": {
+            "from": "php:8.6-fpm-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm-alpine": {
+            "from": "php:8.6-fpm-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.5": {
+        "variants": {
+          "apache": {
+            "from": "php:8.5-apache-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm": {
+            "from": "php:8.5-fpm-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm-alpine": {
+            "from": "php:8.5-fpm-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.4": {
+        "variants": {
+          "apache": {
+            "from": "php:8.4-apache-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm": {
+            "from": "php:8.4-fpm-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm-alpine": {
+            "from": "php:8.4-fpm-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.3": {
+        "variants": {
+          "apache": {
+            "from": "php:8.3-apache-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm": {
+            "from": "php:8.3-fpm-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm-alpine": {
+            "from": "php:8.3-fpm-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.2": {
+        "variants": {
+          "apache": {
+            "from": "php:8.2-apache-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm": {
+            "from": "php:8.2-fpm-trixie",
+            "suite": "trixie",
+            "arches": [
+              "amd64",
+              "arm32v5",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          },
+          "fpm-alpine": {
+            "from": "php:8.2-fpm-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      }
+    }
   },
   "cli": {
-    "phpVersions": [
-      "8.2",
-      "8.3",
-      "8.4",
-      "8.5",
-      "8.6"
-    ],
+    "version": "3.0.1",
     "sha512": "1483f4d6e463633adf961044b8dee3d231e74a5b44351cc37705ae42d48314262bd8f026218347211fab8b515d270f678d9665b97359de90c050403c70b6b66d",
-    "variants": [
-      "alpine"
-    ],
-    "version": "3.0.1"
-  },
-  "latest": {
-    "phpVersions": [
-      "8.2",
-      "8.3",
-      "8.4",
-      "8.5",
-      "8.6"
-    ],
-    "sha1": "c637150bf7f49be7027514ba96cc3ff5389caf40",
-    "upstream": "7.2",
-    "variants": [
-      "apache",
-      "fpm",
-      "fpm-alpine"
-    ],
-    "version": "7.2.0"
+    "phpDefault": "8.6",
+    "php": {
+      "8.6": {
+        "variants": {
+          "alpine": {
+            "from": "php:8.6-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.5": {
+        "variants": {
+          "alpine": {
+            "from": "php:8.5-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.4": {
+        "variants": {
+          "alpine": {
+            "from": "php:8.4-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.3": {
+        "variants": {
+          "alpine": {
+            "from": "php:8.3-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      },
+      "8.2": {
+        "variants": {
+          "alpine": {
+            "from": "php:8.2-alpine3.25",
+            "suite": "alpine3.25",
+            "arches": [
+              "amd64",
+              "arm32v6",
+              "arm32v7",
+              "arm64v8",
+              "i386",
+              "ppc64le",
+              "riscv64",
+              "s390x"
+            ]
+          }
+        }
+      }
+    }
   }
 }
